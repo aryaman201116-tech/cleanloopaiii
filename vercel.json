@@ -1,10 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "echo 'Dependencies are installed from the archived app during build'",
-  "buildCommand": "python3 -c \"import zipfile,os; z=zipfile.ZipFile('cleanloop-ai-source.html.zip'); out='app'; [(os.makedirs(os.path.dirname(os.path.join(out,n.replace('\\\\\\\\','/').replace('\\\\','/'))),exist_ok=True), z.extract(n,out)) for n in z.namelist()]\" && npm ci --prefix app && npm run build --prefix app",
+  "installCommand": "echo 'Installing app dependencies in build script'",
+  "buildCommand": "bash build-app.sh",
   "outputDirectory": "app/dist",
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
